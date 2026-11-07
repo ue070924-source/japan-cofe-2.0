@@ -1,0 +1,390 @@
+header {
+    position: relative;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 50px 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: #f5eadc;
+    background-color: #100c09;
+    overflow: hidden;
+}
+
+header h1,
+.about h2,
+.commit h2,
+.menu h2,
+.acsess h2,
+.footer h2,
+.commit-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.commit-text p,
+.menu-description {
+    font-size: 15px;
+    line-height: 2;
+    letter-spacing: 0.03em;
+}
+
+.hero-images {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+}
+
+.first {
+    background-image: url("images/coffee-background.png");
+}
+
+.second {
+    background-image: url("images/coffee-background-2.png");
+    opacity: 0;
+    transition: opacity 4s ease-in-out;
+}
+
+.second.active {
+    opacity: 1;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
+    pointer-events: none;
+}
+
+header h1,
+header p {
+    position: relative;
+    z-index: 2;
+}
+
+header nav {
+    z-index: 3;
+}
+
+header h1 {
+    font-size: 48px;
+}
+
+
+header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+header nav {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+}
+
+@media (max-width:600px) {
+    header h1 {
+        font-size: 32px;
+    }
+
+    header nav {
+        top: 20px;
+        text-align: center;
+        width: 100%;
+        left: 0;
+        right: auto;
+    }
+}
+
+@media (max-width:600px) {
+    nav ul {
+        font-size: 15px;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: 'Shippori mincho',serif;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+}
+
+
+body {
+    margin: 0;
+    background-color: #090807;
+}
+
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+main {
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 15%,
+            rgba(150, 85, 40, 0.20),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 10% 65%,
+            rgba(100, 55, 30, 0.22),
+            transparent 50%
+        ),
+        linear-gradient(
+            160deg,
+            #090807 0%,
+            #1c120e 50%,
+            #090807 100%
+        );
+
+    color: #f5eadc;
+}
+
+.about{
+    color: #f5eadc;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.about h2 {
+    font-size: 32px;
+}
+
+.about p {
+    font-size: 18px;
+    color: #cbbbad;
+}
+
+.coffee-img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
+
+.commit {
+    color: #f5eadc;
+    padding: 100px 40px;
+}
+
+.commit h2 {
+    font-size: 28px;
+}
+
+.commit-points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.commit-point {
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.commit-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.commit-text {
+    padding: 24px;
+}
+
+.commit-text h3 {
+    font-size: 18px;
+    margin: 0 0 12px;
+    letter-spacing: 1px;
+}
+
+.commit-text p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #cbbbad;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .commit-points {
+        grid-template-columns: 1fr;
+    }
+}
+
+.menu {
+    color: #f5eadc;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.menu-slider {
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr) 50px;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-slider button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid #c99762;
+    background-color: transparent;
+    color: #f5eadc;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-slider button:hover {
+    background-color: #c99762;
+    color: #100c09;
+}
+
+.menu-items {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    min-width: 0;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.menu-items::-webkit-scrollbar {
+    display: none;
+}
+
+.menu-item {
+    flex: 0 0 calc((100% - 40px) / 3);
+    box-sizing: border-box;
+    scroll-snap-align: start;
+
+    background-color: #1d1a18;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.menu-item p {
+    color: 	#d2a571;
+}
+
+.menu-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+
+@media (max-width: 600px) {
+    .menu-img {
+        width: 80%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-slider {
+        grid-template-columns: 36px minmax(0, 1fr) 36px;
+        gap: 8px;
+    }
+
+    .menu-slider button {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .menu-item {
+        flex-basis: 85%;
+    }
+}
+
+
+
+.acsess {
+    text-align: center;
+    padding: 60px 20px;
+    
+
+}
+
+.acsess h2 {
+    color: #f5eadc;
+    font-size: 32px;
+}
+
+.acsess h3 {
+    color: #f5eadc;
+    font-size: 24px;
+}
+
+.acsess p {
+    color: #cbbbad;
+    font-size: 16px;
+    line-height: 180%;
+}
+
+.footer {
+    color: #f5eadc;
+    text-align: center;
+    padding: 30px 20px;
+
+}
+
+.footer h2 {
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.footer p {
+    color: #ffffff;
+    font-size: 12px;
+}
+
+@media (max-width:600px) {
+    .menu-items {
+        grid-template-columns: 1fr;
+    }
+}
+
